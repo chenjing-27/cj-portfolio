@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="page-title">目标管理</view>
+    <view class="add-btn" bindtap="addNewTarget">+</view>
+  </view>
+  
+  <view class="main-content">
+    <!-- 进度卡片 -->
+    <view class="progress-card card">
+      <view class="progress-circle">
+        <!-- 进度圆环容器 -->
+        <view class="progress-container">
+          <view class="progress-left" style="transform: rotate({{averageProgress < 50 ? averageProgress * 3.6 : 180}}deg);"></view>
+          <view class="progress-right" style="transform: rotate({{averageProgress < 50 ? 180 : (averageProgress - 50) * 3.6 + 180}}deg); opacity: {{averageProgress < 50 ? 0 : 1}};"></view>
+        </view>
+        <!-- 内部白色圆圈 -->
+        <view class="progress-inner"></view>
+        <!-- 进度文本 -->
+        <view class="progress-percentage" style="z-index: 2;">{{averageProgress}}%</view>
+        <view class="progress-label" style="z-index: 2;">平均完成度</view>
+      </view>
+      <view class="stats">
+      <view class="stat-item">
+        <view class="stat-value">{{totalHoursSpent}}</view>
+        <view class="stat-label">累计用时</view>
+      </view>
+    </view>
+    <view class="analysis-entry" bindtap="navigateToAnalysis">
+        <text class="analysis-text">查看详细数据分析</text>
+        <text class="analysis-arrow">→</text>
+      </view>
+    </view>
+    
+    <!-- 我的长期目标 -->
+    <view class="section-header">
+      <view class="section-title">我的目标</view>
+    </view>
+    
+    <view class="long-term-targets">
+      <view class="target-item card" wx:for="{{longTermTargets}}" wx:key="id" bindlongpress="onLongPressTarget" data-id="{{item.id}}">
+        <view class="target-name">{{item.name}}</view>
+        
+        <!-- 进度显示 -->
+        <view class="progress-section">
+          <view class="progress-bar-large">
+            <view class="progress-fill" style="width: {{item.progress}}%"></view>
+          </view>
+          <view class="progress-info">
+            <view class="progress-percentage">{{item.progress}}%</view>
+            <view class="progress-detail">{{item.completedHours || 0}}小时 / {{item.targetHours || 0}}小时</view>
+          </view>
+        </view>
+        
+        <!-- 核心统计信息 -->
+        <view class="simple-stats">
+          <view class="simple-stat-item">
+            <view class="simple-stat-label">累计已完成时间：</view>
+            <view class="simple-stat-value">{{item.formattedTime || '0分钟'}}</view>
+          </view>
+          <view class="simple-stat-item">
+            <view class="simple-stat-label">已完成天数：</view>
+            <view class="simple-stat-value">{{item.completedDays}}天</view>
+          </view>
+          <view class="simple-stat-item">
+            <view class="simple-stat-label">计划完成天数：</view>
+            <view class="simple-stat-value">{{item.targetDays}}天</view>
+          </view>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="record-btn primary" size="mini" bindtap="navigateToAddTimeWithTarget" data-id="{{item.id}}">打卡</button>
+          <button class="cancel-btn" size="mini" bindtap="showCancelCheckInConfirm" data-id="{{item.id}}">取消打卡</button>
+        </view>
+      </view>
+      
+      <view class="no-targets" wx:if="{{longTermTargets.length === 0}}">
+        <view class="no-targets-text">暂无长期推进目标</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 浮动添加按钮 -->
+  <view class="float-btn" bindtap="addNewTarget">+</view>
+
+
+</view>

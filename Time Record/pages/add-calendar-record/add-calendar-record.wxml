@@ -1,0 +1,224 @@
+<!-- ============================== 
+     1. 添加日程整体页面布局模块 
+     ============================== -->
+<view class="container">
+  <view class="header-bar">
+    <view class="page-title">添加日程</view>
+  </view>
+  
+  <!-- ============================== 
+       2. 日程名称相关设置模块 
+       ============================== -->
+  <view class="section">
+    <view class="section-title">日程名称 <text class="required">*</text></view>
+    <view class="input-group">
+      <input class="schedule-input" value="{{scheduleName}}" bindinput="onScheduleNameInput" placeholder="请输入日程名称" maxlength="50" />
+    </view>
+  </view>
+  
+  <!-- ============================== 
+       3. 时间设置相关设置模块 
+       ============================== -->
+  <view class="section">
+    <view class="section-title">时间设置</view>
+    <view class="time-settings">
+      <view class="time-row">
+        <view class="time-setting-item">
+          <view class="time-label">开始时间</view>
+          <view class="time-picker" bindtap="showStartTimePicker">
+            <text class="time-value">{{startTime || '选择开始时间'}}</text>
+            <text class="time-arrow">▼</text>
+          </view>
+        </view>
+        <view class="time-setting-item">
+          <view class="time-label">结束时间</view>
+          <view class="time-picker" bindtap="showEndTimePicker">
+            <text class="time-value">{{endTime || '选择结束时间'}}</text>
+            <text class="time-arrow">▼</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 开始时间滚动选择器 -->
+  <view class="time-picker-mask" wx:if="{{showStartTimePicker}}" bindtap="cancelTimePicker"></view>
+  <view class="time-picker-popup" wx:if="{{showStartTimePicker}}">
+    <view class="picker-header">
+      <view class="picker-title">选择开始时间</view>
+    </view>
+    <view class="picker-content">
+      <picker-view class="time-picker-view" value="{{startTimeValue}}" bindchange="onStartTimeChange">
+        <picker-view-column>
+          <view wx:for="{{timePickerHours}}" wx:key="value" class="picker-item">{{item.label}}时</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{timePickerMinutes}}" wx:key="value" class="picker-item">{{item.label}}分</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+    <view class="picker-footer">
+      <button class="btn-cancel" bindtap="cancelTimePicker">取消</button>
+      <button class="btn-confirm" bindtap="confirmStartTime">确定</button>
+    </view>
+  </view>
+  
+  <!-- 结束时间滚动选择器 -->
+  <view class="time-picker-mask" wx:if="{{showEndTimePicker}}" bindtap="cancelTimePicker"></view>
+  <view class="time-picker-popup" wx:if="{{showEndTimePicker}}">
+    <view class="picker-header">
+      <view class="picker-title">选择结束时间</view>
+    </view>
+    <view class="picker-content">
+      <picker-view class="time-picker-view" value="{{endTimeValue}}" bindchange="onEndTimeChange">
+        <picker-view-column>
+          <view wx:for="{{timePickerHours}}" wx:key="value" class="picker-item">{{item.label}}时</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{timePickerMinutes}}" wx:key="value" class="picker-item">{{item.label}}分</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+    <view class="picker-footer">
+      <button class="btn-cancel" bindtap="cancelTimePicker">取消</button>
+      <button class="btn-confirm" bindtap="confirmEndTime">确定</button>
+    </view>
+  </view>
+  
+  <!-- ============================== 
+       4. 重复设置相关设置模块 
+       ============================== -->
+  <view class="section">
+    <view class="section-title">重复设置</view>
+    <view class="repeat-settings">
+      <view class="repeat-switch">
+        <text class="switch-label">重复日程</text>
+        <switch checked="{{isRepeat}}" bindchange="toggleRepeat" />
+      </view>
+      
+      <view class="repeat-options" wx:if="{{isRepeat}}">
+        <view class="repeat-option {{repeatType === 'weekdays' ? 'selected' : ''}}" bindtap="selectRepeatType" data-type="weekdays">
+          <text class="option-icon">💼</text>
+          <text class="option-text">工作日（周一至周五）</text>
+        </view>
+        <view class="repeat-option {{repeatType === 'custom' ? 'selected' : ''}}" bindtap="selectRepeatType" data-type="custom">
+          <text class="option-icon">⚙️</text>
+          <text class="option-text">自定义日期</text>
+        </view>
+      </view>
+      
+      <!-- 自定义日期范围设置 -->
+      <view class="custom-date-range" wx:if="{{isRepeat && repeatType === 'custom'}}">
+        <view class="date-range-item">
+          <view class="date-label">开始日期</view>
+          <view class="date-picker" bindtap="showStartDatePicker">
+            <text class="date-value">{{customStartDate || '选择开始日期'}}</text>
+            <text class="date-arrow">▼</text>
+          </view>
+        </view>
+        <view class="date-range-item">
+          <view class="date-label">结束日期</view>
+          <view class="date-picker" bindtap="showEndDatePicker">
+            <text class="date-value">{{customEndDate || '选择结束日期'}}</text>
+            <text class="date-arrow">▼</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 开始日期滚动选择器 -->
+  <view class="time-picker-mask" wx:if="{{showStartDatePicker}}" bindtap="cancelDatePicker"></view>
+  <view class="time-picker-popup" wx:if="{{showStartDatePicker}}">
+    <view class="picker-header">
+      <view class="picker-title">选择开始日期</view>
+    </view>
+    <view class="picker-content">
+      <picker-view class="time-picker-view" value="{{startDateValue}}" bindchange="onStartDateChange">
+        <picker-view-column>
+          <view wx:for="{{datePickerYears}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{datePickerMonths}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{datePickerDays}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+    <view class="picker-footer">
+      <button class="btn-cancel" bindtap="cancelDatePicker">取消</button>
+      <button class="btn-confirm" bindtap="confirmDatePicker">确定</button>
+    </view>
+  </view>
+  
+  <!-- 结束日期滚动选择器 -->
+  <view class="time-picker-mask" wx:if="{{showEndDatePicker}}" bindtap="cancelDatePicker"></view>
+  <view class="time-picker-popup" wx:if="{{showEndDatePicker}}">
+    <view class="picker-header">
+      <view class="picker-title">选择结束日期</view>
+    </view>
+    <view class="picker-content">
+      <picker-view class="time-picker-view" value="{{endDateValue}}" bindchange="onEndDateChange">
+        <picker-view-column>
+          <view wx:for="{{datePickerYears}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{datePickerMonths}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{datePickerDays}}" wx:key="value" class="picker-item">{{item.label}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+    <view class="picker-footer">
+      <button class="btn-cancel" bindtap="cancelDatePicker">取消</button>
+      <button class="btn-confirm" bindtap="confirmDatePicker">确定</button>
+    </view>
+  </view>
+  
+  <!-- 底部提交按钮 -->
+  <button class="btn-primary submit-btn" bindtap="submitSchedule">添加日程</button>
+  
+  <!-- 目标选择弹窗 -->
+  <view class="target-selector-mask" wx:if="{{showTargetSelector}}" bindtap="toggleTargetSelector"></view>
+  <view class="target-selector" wx:if="{{showTargetSelector}}">
+    <view class="selector-header">
+        <view class="selector-title">选择要记录的目标</view>
+        <view class="selector-close" bindtap="toggleTargetSelector">✕</view>
+      </view>
+    <view class="targets-list">
+      <view class="target-item" wx:for="{{targets}}" wx:key="id" bindtap="selectTarget" data-id="{{item.id}}">
+        <view class="target-item-name">{{item.name}}</view>
+        <view class="target-item-progress">
+          <view class="progress-bar-small">
+            <view class="progress-fill-small" style="width: {{item.progress}}"></view>
+          </view>
+          <view class="progress-text">{{item.progress}}%</view>
+        </view>
+      </view>
+      <view class="no-targets" wx:if="{{targets.length === 0}}">暂无目标，请先添加目标</view>
+    </view>
+  </view>
+  
+  <!-- 自定义时间输入弹窗 -->
+  <view class="custom-duration-mask" wx:if="{{showCustomDuration}}" bindtap="cancelCustomDuration"></view>
+  <view class="custom-duration-popup" wx:if="{{showCustomDuration}}">
+    <view class="popup-header">
+      <view class="popup-title">自定义时长（分钟）</view>
+      <view class="popup-close" bindtap="cancelCustomDuration">✕</view>
+    </view>
+    <view class="popup-content">
+      <view class="input-group">
+        <input type="number" class="custom-duration-input" value="{{customDuration}}" bindinput="onCustomDurationInput" placeholder="请输入时长（分钟）" />
+      </view>
+      <view class="duration-preview">
+        相当于：{{durationPreview}}
+      </view>
+      <view class="popup-actions">
+        <button class="btn-secondary" bindtap="cancelCustomDuration">取消</button>
+        <button class="btn-primary" bindtap="confirmCustomDuration">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

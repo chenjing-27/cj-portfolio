@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/target/target",
+    "pages/calendar/calendar",
+    "pages/profile/profile",
+    "pages/analysis/analysis",
+    "pages/add-time-record/add-time-record",
+    "pages/add-habit/add-habit",
+    "pages/add-calendar-record/add-calendar-record",
+    "pages/add-target/add-target"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "时光小记",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "习惯",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+      {
+        "pagePath": "pages/target/target",
+        "text": "目标",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+       {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日程",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "",
+        "selectedIconPath": ""
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

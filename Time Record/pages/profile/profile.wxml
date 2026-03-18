@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="page-title">我的</view>
+    <view class="settings-icon">⚙️</view>
+  </view>
+  
+  <view class="main-content">
+  <view class="user-info card">
+    <view class="avatar">
+      <!-- 头像占位 -->
+    </view>
+    <view class="user-details">
+      <view class="username">{{username}}</view>
+      <view class="user-id">时光号：{{userId}}</view>
+  </view>
+  </view>
+</view>
+  
+  <view class="monthly-data">
+    <view class="data-item">
+      <view class="data-value">{{completedTargets}}</view>
+      <view class="data-label">目标完成</view>
+    </view>
+    <view class="data-item">
+      <view class="data-value">{{completedHabits}}</view>
+      <view class="data-label">习惯完成</view>
+    </view>
+    <view class="data-item">
+      <view class="data-value">🌱</view>
+      <view class="data-label">活跃度</view>
+    </view>
+  </view>
+  
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToAnalytics">
+      <view class="menu-icon">📊</view>
+      <view class="menu-text">数据分析</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToBackup">
+      <view class="menu-icon">💾</view>
+      <view class="menu-text">数据备份</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToReminders">
+      <view class="menu-icon">🔔</view>
+      <view class="menu-text">提醒设置</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToTheme">
+      <view class="menu-icon">🎨</view>
+      <view class="menu-text">主题切换</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+  
+  <view class="app-info">
+    <view class="app-version">时光小记 v1.2.0 - 2025.11.02</view>
+  </view>
+</view>

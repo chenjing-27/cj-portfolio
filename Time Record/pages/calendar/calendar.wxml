@@ -1,0 +1,227 @@
+<!-- ==============================
+// 1. 日程页面布局模块
+// ============================== -->
+
+<view class="container">
+  
+  <!-- 1.1 主页面组件 -->
+  <view class="header-bar">
+    <view class="header-left">
+      <view class="date-view">
+        <view class="current-month">{{currentYear}}年{{currentMonth}}月</view>
+        <view class="view-switch">
+          <text class="view-type {{viewType === 'month' ? 'active' : ''}}" bindtap="switchView" data-type="month">月</text>
+          <text class="view-type {{viewType === 'week' ? 'active' : ''}}" bindtap="switchView" data-type="week">周</text>
+        </view>
+      </view>
+    </view>
+    <view class="header-right">
+      <view class="header-icons">
+        <view class="icon-btn" bindtap="jumpToToday">
+          <text class="icon">⏱</text>
+        </view>
+        <view class="icon-btn" bindtap="showDatePicker">
+          <text class="icon">🔍︎</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 1.2 视图切换逻辑 -->
+  <view class="main-content">
+    
+    <!-- ==============================
+    // 2. 月视图相关设置模块
+    ============================== -->
+    
+    <!-- 2.1 月视图组件 -->
+    <view class="calendar card" wx:if="{{viewType === 'month'}}">
+      
+      <!-- 2.2 月视图导航 -->
+      <view class="calendar-header">
+        <view class="nav-buttons">
+          <view class="nav-btn" bindtap="prevMonth">
+            <text class="nav-icon">‹</text>
+          </view>
+          <view class="nav-btn" bindtap="nextMonth">
+            <text class="nav-icon">›</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 2.3 星期标题行 -->
+      <view class="weekdays">
+        <view class="weekday">日</view>
+        <view class="weekday">一</view>
+        <view class="weekday">二</view>
+        <view class="weekday">三</view>
+        <view class="weekday">四</view>
+        <view class="weekday">五</view>
+        <view class="weekday">六</view>
+      </view>
+      
+      <!-- 2.4 日期网格 -->
+      <view class="days">
+        <view class="day {{item.day === '' ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}" 
+              wx:for="{{calendarDays}}" wx:key="index" 
+              bindtap="selectDate" data-date="{{item.fullDate}}" data-day="{{item.day}}">
+          <view class="day-number">{{item.day}}</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- ==============================
+    // 3. 周视图相关设置模块
+    ============================== -->
+    
+    <!-- 3.1 周视图组件 -->
+    <view class="week-calendar" wx:if="{{viewType === 'week'}}">
+      
+      <!-- 3.2 周视图头部 -->
+      <view class="week-header">
+        <view class="header-top">
+          <view class="month-display">{{currentMonth}}月</view>
+        </view>
+        <view class="date-row-container">
+          <view class="date-row">
+            <view class="date-item {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}" 
+                  wx:for="{{weekDays}}" wx:key="index" 
+                  bindtap="selectWeekDate" data-date="{{item.fullDate}}">
+              <text class="date-number">{{item.date}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 3.3 周视图内容 -->
+      <view class="week-content">
+        <view class="schedule-grid">
+          <view class="date-column" wx:for="{{weekDays}}" wx:key="index">
+            <view class="schedule-column">
+              <view class="schedule-item color-{{schedule.colorIndex || (index % 6)}}" wx:for="{{item.habits}}" wx:key="id" wx:for-item="schedule" wx:for-index="index" bindlongpress="onScheduleLongPress" data-schedule="{{schedule}}" data-date="{{item.fullDate}}">
+                <text class="schedule-title">{{schedule.name}}</text>
+                <text class="schedule-duration" wx:if="{{schedule.startTime && schedule.endTime}}">{{schedule.startTime}} - {{schedule.endTime}}</text>
+                <text class="schedule-duration" wx:elif="{{schedule.duration}}">{{schedule.duration}}</text>
+              </view>
+              <view class="empty-schedule" wx:if="{{!item.habits || item.habits.length === 0}}">
+                暂无日程安排
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- ==============================
+    // 4. 添加日程相关设置模块
+    ============================== -->
+    
+    <!-- 4.1 日期详情区域（仅在月视图显示） -->
+    <view class="date-details" wx:if="{{viewType === 'month' && showDateDetails}}">
+      
+      <!-- 待完成分区 -->
+      <view class="details-section" wx:if="{{pendingHabits.length > 0}}">
+        <view class="section-header pending-header">
+          <text class="header-icon">⏰</text>
+          <text class="header-title">待完成</text>
+        </view>
+        <view class="habit-list">
+          <view class="habit-item" wx:for="{{pendingHabits}}" wx:key="id">
+            <view class="habit-name">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 未完成分区 -->
+      <view class="details-section" wx:if="{{unfinishedHabits.length > 0}}">
+        <view class="section-header unfinished-header">
+          <text class="header-title">❌未完成</text>
+        </view>
+        <view class="habit-list">
+          <view class="habit-item" wx:for="{{unfinishedHabits}}" wx:key="id">
+            <view class="habit-name">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 已完成分区 -->
+      <view class="details-section" wx:if="{{hasCompletedHabits}}">
+        <view class="section-header completed-header">
+          <text class="header-title">✅️已完成</text>
+        </view>
+        <view class="habit-list">
+          <view class="habit-item" wx:for="{{completedHabits}}" wx:key="id">
+            <view class="habit-name">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 日程分区 -->
+      <view class="details-section" wx:if="{{schedule.length > 0}}">
+        <view class="section-header schedule-header">
+          <text class="header-icon">📃</text>
+          <text class="header-title"> 日程</text>
+        </view>
+        <view class="habit-list">
+          <view class="habit-item schedule-item" wx:for="{{schedule}}" wx:key="id" bindlongpress="onScheduleLongPress" data-schedule="{{item}}" data-date="{{selectedDate}}">
+            <view class="habit-name">
+              <text class="schedule-name">{{item.name}}</text>
+            </view>
+            <view class="time-info">{{item.duration ? item.duration : item.time}}</view>
+
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{pendingHabits.length === 0 && unfinishedHabits.length === 0 && completedHabits.length === 0}}">
+        暂无日程安排
+      </view>
+    </view>
+
+  </view>
+  
+  <!-- 4.2 日期选择器弹窗 -->
+  <view class="date-picker-modal" wx:if="{{showDatePicker}}">
+    <view class="overlay" bindtap="cancelDatePicker"></view>
+    
+    <view class="date-picker-content">
+      <!-- 顶部预览区 -->
+      <view class="preview-section">
+        <text class="preview-date">{{selectedYear}}年{{selectedMonth}}月{{selectedDay}}日 {{selectedWeekday}}</text>
+      </view>
+      
+      <!-- 核心选择区 -->
+      <view class="picker-section">
+        <view class="picker-container">
+          <picker-view class="date-picker-view" indicator-style="height: 40rpx;" style="height: 160rpx;" value="{{pickerValue}}" bindchange="onPickerChange">
+            <picker-view-column class="picker-column">
+              <view wx:for="{{pickerYears}}" wx:key="index" class="picker-item">{{item}}</view>
+            </picker-view-column>
+            
+            <picker-view-column class="picker-column">
+              <view wx:for="{{pickerMonths}}" wx:key="index" class="picker-item">{{item}}</view>
+            </picker-view-column>
+            
+            <picker-view-column class="picker-column">
+              <view wx:for="{{pickerDays}}" wx:key="index" class="picker-item">{{item}}</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+      </view>
+      
+      <!-- 操作区 -->
+      <view class="action-section">
+        <view class="action-buttons">
+          <view class="cancel-btn" bindtap="cancelDatePicker">取消</view>
+          <view class="confirm-btn" bindtap="confirmDatePicker">确定</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 4.3 底部导航 -->
+  <view class="add-event-btn" bindtap="addEvent">
+    <text class="add-icon">+</text>
+  </view>
+</view>

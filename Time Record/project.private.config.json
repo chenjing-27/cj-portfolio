@@ -1,0 +1,22 @@
+{
+  "libVersion": "3.11.3",
+  "projectname": "%2525E7%2525A2%25258E%2525E7%252589%252587%2525E6%252597%2525B6%2525E9%252597%2525B4%2525E7%2525AE%2525A1%2525E7%252590%252586",
+  "setting": {
+    "urlCheck": true,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "useStaticServer": false,
+    "useLanDebug": false,
+    "showES6CompileOption": false,
+    "checkInvalidKey": true,
+    "ignoreDevUnusedFiles": true,
+    "bigPackageSizeSupport": false
+  }
+}

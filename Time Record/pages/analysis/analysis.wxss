@@ -1,0 +1,293 @@
+.container {
+  min-height: 100vh;
+  background-color: #f9f5ee;
+  padding-bottom: 20px;
+}
+
+/* 顶部标题栏 */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 主内容区 */
+.main-content {
+  padding: 20px;
+}
+
+/* 统计概览卡片 */
+.stats-overview {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 120px;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff8566;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #999;
+}
+
+.analysis-type-switcher {
+  display: flex;
+  margin: 20rpx 0;
+  padding: 0 20rpx;
+}
+
+.type-option {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  margin: 0 10rpx;
+  border-radius: 24rpx;
+  background-color: #f5f5f5;
+  font-size: 32rpx;
+  color: #666;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.type-option.active {
+  background-color: #ff8566;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(255, 133, 102, 0.3);
+}
+
+.time-selector {
+  display: flex;
+  justify-content: space-around;
+  margin: 20rpx 0;
+  padding: 0 20rpx;
+}
+
+.time-option {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  margin: 0 10rpx;
+  border-radius: 20rpx;
+  background-color: #f5f5f5;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.time-option.active {
+  background-color: #ff8566;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 图表卡片 */
+.chart-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+/* 分类统计 */
+.category-stats {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-info {
+  flex: 1;
+}
+
+.category-name {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.category-count {
+  font-size: 12px;
+  color: #999;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #ff8566;
+  border-radius: 4px;
+}
+
+/* 目标排名的信息行，将名称和天数放在同一行 */
+.ranking-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 目标排名中的天数信息 */
+.ranking-streak {
+  font-size: 12px;
+  color: #999;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #666;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* 习惯排名 */
+.ranking-section {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ff8566;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.ranking-content {
+  flex: 1;
+  width: 0;
+}
+
+.ranking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.ranking-habit-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ranking-info {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 0;
+}
+
+.ranking-rate {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ff8566;
+  color: #ff8566;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.empty-text {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.empty-hint {
+  font-size: 14px;
+}

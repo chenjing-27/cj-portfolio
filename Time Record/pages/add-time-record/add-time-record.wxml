@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="page-title">记录打卡时间</view>
+  </view>
+  
+  <view class="section">
+    <view class="section-title">完成时长</view>
+    <view class="duration-options">
+      <view class="duration-option {{selectedDuration === 15 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="15">15分钟</view>
+      <view class="duration-option {{selectedDuration === 30 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="30">30分钟</view>
+      <view class="duration-option {{selectedDuration === 45 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="45">45分钟</view>
+      <view class="duration-option {{selectedDuration === 60 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="60">1小时</view>
+      <view class="duration-option {{selectedDuration === 90 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="90">1.5小时</view>
+      <view class="duration-option {{selectedDuration > 90 ? 'selected' : ''}}" bindtap="selectDuration" data-duration="custom">{{customButtonText}}</view>
+    </view>
+  </view>
+  
+  <!-- 移除完成内容输入框 -->
+  
+  <view class="section">
+    <view class="section-title">目标选择 <text class="required">*</text></view>
+    <view class="targets-list">
+      <view class="target-card {{selectedTargetId === item.id ? 'selected' : ''}}" wx:for="{{targets}}" wx:key="id" bindtap="selectAndSubmitTarget" data-id="{{item.id}}">
+        <view class="target-info">
+          <view class="target-name">{{item.name}}</view>
+          <view class="target-progress">当前进度: {{item.progress}}%</view>
+        </view>
+        <view class="target-action">
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+      <view class="no-targets" wx:if="{{targets.length === 0}}">暂无目标，请先添加目标</view>
+    </view>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-button" bindtap="submitCheckIn" disabled="{{!selectedTargetId}}">
+      记录目标完成
+    </button>
+  </view>
+  
+  <!-- 自定义时间输入弹窗 -->
+  <view class="custom-duration-mask" wx:if="{{showCustomDuration}}" bindtap="cancelCustomDuration"></view>
+  <view class="custom-duration-popup" wx:if="{{showCustomDuration}}">
+    <view class="popup-header">
+      <view class="popup-title">自定义时长（分钟）</view>
+      <view class="popup-close" bindtap="cancelCustomDuration">✕</view>
+    </view>
+    <view class="popup-content">
+      <input type="number" class="custom-duration-input" value="{{customDuration}}" bindinput="onCustomDurationInput" placeholder="请输入时长（分钟）" />
+      <view class="popup-actions">
+        <button class="btn-secondary" bindtap="cancelCustomDuration">取消</button>
+        <button class="btn-primary" bindtap="confirmCustomDuration">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

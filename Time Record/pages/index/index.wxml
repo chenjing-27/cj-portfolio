@@ -1,0 +1,90 @@
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="header-bar">
+    <view class="page-title">习惯管理</view>
+    <view class="add-btn" bindtap="navigateToAddHabit">+</view>
+  </view>
+  
+  <view class="main-content">
+    <!-- 习惯总览卡片 -->
+    <view class="overview-card">
+      <view class="overview-header">
+        <text class="overview-title">习惯总览</text>
+        <text class="streak-days">连续打卡{{maxStreak}}天</text>
+      </view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-value">{{completionRate}}%</text>
+          <text class="stat-label">完成率</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{totalCount}}</text>
+          <text class="stat-label">进行中</text>
+        </view>
+      </view>
+      <view class="analysis-entry" bindtap="navigateToAnalysis">
+        <text class="analysis-text">查看详细数据分析</text>
+        <text class="analysis-arrow">→</text>
+      </view>
+    </view>
+    
+    <!-- 分类标签 -->
+    <view class="category-tabs">
+        <view wx:for="{{categories}}" wx:key="{{item}}" 
+              class="tab {{selectedCategory === item ? 'active' : ''}}"
+              bindtap="filterByCategory" 
+              data-category="{{item}}">
+          {{item}}
+        </view>
+        <view class="tab add-tab" bindtap="navigateToAddHabit">+</view>
+      </view>
+    
+    <!-- 今日习惯标题 -->
+    <view class="today-title">每日习惯 · {{currentDate}}</view>
+    
+    <!-- 习惯列表 -->
+      <view class="habit-list">
+        <view wx:for="{{habits}}" wx:key="id" wx:if="{{selectedCategory === '全部' || item.category === selectedCategory}}" class="habit-item-wrapper">
+          <!-- 内容区域 - 可滑动 -->
+          <view class="habit-item-content" 
+                style="transform: translateX({{swipeLeft[item.id] || 0}}px);"
+                bindtouchstart="onTouchStart" 
+                bindtouchmove="onTouchMove" 
+                bindtouchend="onTouchEnd" 
+                bindlongpress="longPressHabit"
+                data-id="{{item.id}}">
+            <view class="habit-icon {{getIconClass(item.icon)}}" bindtap="toggleHabit" data-id="{{item.id}}">
+              {{item.icon === 'water' ? '💧' : 
+                 item.icon === 'book' ? '📚' : 
+                 item.icon === 'run' ? '🏃‍♂️' : 
+                 item.icon === 'sport' ? '🏃‍♂️' : 
+                 item.icon === 'heart' ? '❤️' : 
+                 item.icon === 'briefcase' ? '💼' : 
+                 item.icon === 'house' ? '🏠' : 
+                 item.icon === 'study' ? '📖' : 
+                 item.icon === 'sleep' ? '😴' : 
+                 item.icon === 'default' ? '📌' : '📝'}}
+            </view>
+            <view class="habit-info">
+              <view class="habit-name">{{item.name}}</view>
+              <view class="streak-info">连续第{{item.streakDays}}天</view>
+            </view>
+            <view class="checkbox" bindtap="toggleHabit" data-id="{{item.id}}">
+              <view class="checkbox-inner {{item.completed ? 'checked' : ''}}">
+                <text class="check-mark" wx:if="{{item.completed}}">✓</text>
+              </view>
+            </view>
+          </view>
+          <!-- 删除按钮区域 -->
+          <view class="delete-btn" bindtap="deleteHabit" data-id="{{item.id}}">删除</view>
+        </view>
+      
+      <!-- 空状态提示 -->
+      <view class="empty-state" wx:if="{{habits.length === 0}}">
+        <text class="empty-icon">🏃‍♂️</text>
+        <text class="empty-text">还没有添加任何习惯</text>
+        <text class="empty-hint">点击右上角+按钮添加第一个习惯吧！</text>
+      </view>
+      </view>
+  </view>
+</view>

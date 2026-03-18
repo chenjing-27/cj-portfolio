@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 顶部标题栏 - 与其他页面保持一致 -->
+  <view class="header-bar">
+    <view style="width: 70rpx;"></view> <!-- 占位符，使标题居中 -->
+    <text class="page-title">添加目标</text>
+    <text class="cancel-btn" bindtap="onBackTap">取消</text>
+  </view>
+  
+  <!-- 主内容区域 -->
+  <view class="main-content">
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <!-- 目标名称 -->
+      <view class="form-item">
+        <text class="label">目标名称</text>
+        <input 
+          class="input" 
+          placeholder="请输入目标名称" 
+          value="{{goalName}}" 
+          bindinput="onGoalNameInput"
+        />
+      </view>
+      
+      <!-- 目标完成天数 -->
+      <view class="form-item">
+        <text class="label">目标完成天数</text>
+        <input 
+          class="input" 
+          placeholder="请输入目标完成天数" 
+          value="{{targetDays}}" 
+          bindinput="onTargetDaysInput"
+          type="number"
+        />
+      </view>
+      
+      <!-- 每日平均完成小时数 -->
+      <view class="form-item">
+        <text class="label">每日平均完成小时数</text>
+        <input 
+          class="input" 
+          placeholder="请输入每日平均完成小时数" 
+          value="{{dailyAvgTime}}" 
+          bindinput="onDailyAvgTimeInput"
+          type="number"
+        />
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="button-container">
+      <button class="add-button" bindtap="addGoal">添加目标</button>
+    </view>
+  </view>
+</view>

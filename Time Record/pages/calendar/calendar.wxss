@@ -1,0 +1,793 @@
+/* ==============================
+ * 1. 日程页面布局模块样式
+ * ============================== */
+
+/* 1.1 主页面组件样式 */
+.container {
+  padding: 0 0 100px;
+  background-color: #f9f5ee;
+  min-height: 100vh;
+}
+
+/* 1.2 头部布局样式 */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.header-left {
+  flex: 1;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+}
+.header-icons {
+  display: flex;
+  gap: 8px;
+}
+
+/* 1.3 视图切换逻辑样式 */
+.date-view {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.current-month {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+.view-switch {
+  display: flex;
+  background-color: #f5f5f5;
+  border-radius: 16px;
+  padding: 3px;
+}
+.view-type {
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #666;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.view-type.active {
+  background-color: #ff8566;
+  color: white;
+}
+
+/* 1.4 底部导航样式 */
+.add-event-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: #ff8566;
+  border-radius: 50%;
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+.add-event-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+}
+.add-icon {
+  font-size: 24px;
+  color: white;
+  font-weight: bold;
+}
+
+/* ==============================
+ * 2. 月视图相关设置模块样式
+ * ============================== */
+
+/* 2.1 月视图组件样式 */
+.calendar-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+  padding: 8px 0;
+}
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+.nav-btn:active {
+  transform: scale(0.95);
+  background-color: #e0e0e0;
+}
+.nav-icon {
+  font-size: 18px;
+  color: #666;
+  font-weight: bold;
+}
+
+/* 2.2 日历网格渲染样式 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 8px;
+  border-top: 1px solid #f0f0f0;
+  padding: 12px 0 8px 0;
+}
+.weekday {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  padding: 4px 0;
+}
+.weekday:nth-child(1) {
+  color: #ff6b6b;
+}
+.weekday:nth-child(7) {
+  color: #4ecdc4;
+}
+
+/* 2.3 日期标注逻辑样式 */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  min-height: 50px;
+  transition: all 0.2s ease;
+}
+/* 移除了日期点击时的缩放效果以防止布局跳动 */
+.day.empty {
+  background-color: transparent;
+  visibility: hidden;
+  border: 1px solid transparent;
+}
+.day.today {
+  background-color: #f9e5c38b;
+  border: 1px solid transparent;
+}
+.day.today .day-number {
+  color: #ff85668e;
+  font-weight: 600;
+}
+.day.selected {
+  background-color: #fce7c2;
+  border: 1px solid transparent;
+}
+.day.selected .day-number {
+  color: #ff8566;
+  font-weight: 600;
+}
+
+/* 2.4 月视图交互样式 */
+.day-number {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 习惯和日程标记样式 */
+.day-marks {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+  max-width: 100%;
+}
+
+.mark {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #4a90e2;
+}
+
+/* ==============================
+ * 3. 周视图相关设置模块样式
+ * ============================== */
+
+/* 3.1 周视图组件样式 */
+.week-calendar {
+  padding: 16px;
+  margin: 0 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.week-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.week-range {
+  flex: 1;
+  text-align: center;
+}
+.week-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 3.2 周视图布局样式 */
+
+/* 头部日期行样式 */
+.week-header {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px 0;
+  margin: 0 16px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #f0f0f0;
+  border-bottom: none;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 16px;
+}
+
+.month-display {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  min-width: 35px;
+}
+
+.date-row-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.date-row {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  border-radius: 0;
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+  width: 14.2857%; /* 精确的7等分宽度 */
+  margin: 0;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.date-item:active {
+  transform: scale(0.95);
+  background-color: #e9ecef;
+}
+
+.date-item.today {
+  background-color: #f9e5c38b;
+  border: 1px solid #f9f5ee;
+}
+
+.date-item.today .date-number {
+  color: #ff85668e;
+  font-weight: 600;
+}
+
+.date-item.selected {
+  background-color: #fce7c2;
+  border: 1px solid #f8e8d5;
+  box-shadow: 0 1px 4px rgba(237, 174, 85, 0.15);
+}
+
+.date-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.date-item.selected .date-number {
+  color: #ff8566;
+  font-weight: 600;
+}
+
+/* 日程内容区域 */
+.week-content {
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 0 0 8px 8px;
+  margin: 0 16px 16px 16px;
+  height: 500px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.schedule-grid {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.date-column {
+  width: 14.2857%; /* 精确的7等分宽度 */
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #f0f0f0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.date-column:last-child {
+  border-right: none;
+}
+
+/* 确保日期项和日期列完全对齐 */
+.date-item {
+  border-right: 1px solid transparent; /* 保持与日期列相同的边框宽度 */
+}
+
+.date-item:last-child {
+  border-right: none;
+}
+
+/* 消除所有可能的像素偏差 */
+.date-row {
+  border-collapse: collapse; /* 消除边框间距 */
+}
+
+.schedule-grid {
+  border-collapse: collapse; /* 消除边框间距 */
+}
+
+/* 日程底色配色方案 - 低饱和暖色系递进 */
+.schedule-item.color-0 {
+  background-color: #fdf6ee; /* 暖米色 - 最浅 */
+}
+.schedule-item.color-1 {
+  background-color: #fcefe3; /* 浅桃色 - 稍深 */
+}
+.schedule-item.color-2 {
+  background-color: #fbe8d7; /* 桃色 - 中等 */
+}
+.schedule-item.color-3 {
+  background-color: #f9e1cc; /* 浅珊瑚色 - 较深 */
+}
+.schedule-item.color-4 {
+  background-color: #f8d9c0; /* 珊瑚色 - 更深 */
+}
+.schedule-item.color-5 {
+  background-color: #f6d2b4; /* 浅橙色 - 最深 */
+}
+
+.schedule-column {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.schedule-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  min-height: 36px;
+  transition: all 0.2s ease;
+  text-align: center;
+  color: #333333; /* 黑灰色文字 */
+}
+
+/* 月视图中的日程项样式（左边日程右边时间） */
+.habit-item.schedule-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #f0f0f0;
+  min-height: auto;
+  text-align: left;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+/* 打卡记录样式 */
+.check-ins {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.check-in-label {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.check-in-time {
+  color: #4CAF50;
+}
+
+/* 移除了周视图日程项的所有交互视觉反馈 */
+
+.schedule-title {
+  font-size: 12px;
+  color: rgb(128, 128, 128); /* 黑灰色 */
+  font-weight: 400;
+  margin-bottom: 2px;
+  line-height: 1.3;
+  letter-spacing: 0.1px;
+  width: 100%;
+}
+
+.schedule-duration {
+  font-size: 10px;
+  color: #666666; /* 稍浅的黑灰色 */
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: 0.05px;
+  width: 100%;
+}
+
+
+.schedule-item.color-0 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-1 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-2 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-3 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-4 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-5 .schedule-title {
+  color: #333333;
+}
+
+.schedule-item.color-0 .schedule-duration {
+  color: #666666;
+}
+
+.schedule-item.color-1 .schedule-duration {
+  color: #666666;
+}
+
+.schedule-item.color-2 .schedule-duration {
+  color: #666666;
+}
+
+.schedule-item.color-3 .schedule-duration {
+  color: #666666;
+}
+
+.schedule-item.color-4 .schedule-duration {
+  color: #666666;
+}
+
+.schedule-item.color-5 .schedule-duration {
+  color: #666666;
+}
+
+.empty-schedule {
+  text-align: center;
+  padding: 24px 12px;
+  color: #bdc3c7;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* 3.4 状态区分逻辑样式 */
+/* 日期详情区域样式 */
+.main-content {
+  padding: 0 16px;
+}
+.date-details {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.details-section {
+  margin: 20px 0;
+  overflow: hidden;
+}
+.details-section:first-child {
+  margin-top: 0;
+}
+.details-section:last-child {
+  margin-bottom: 0;
+}
+.details-section .section-header {
+  margin-bottom: 10px;
+}
+.details-section .habit-list {
+  margin-bottom: 0;
+}
+
+/* ==============================
+ * 4. 添加日程相关设置模块样式
+ * ============================== */
+
+/* 4.1 添加日程表单样式 */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+.completed-header .header-icon {
+  color: #4ecdc4;
+  margin-right: 8px;
+  font-weight: bold;
+}
+.unfinished-header .header-icon {
+  color: #ff6b6b;
+  margin-right: 8px;
+  font-weight: bold;
+}
+.pending-header .header-icon {
+  color: #ff8566;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+/* 4.2 表单验证样式 */
+.habit-list {
+  padding-left: 4px;
+}
+.habit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+.habit-item:last-child {
+  border-bottom: none;
+}
+.habit-name {
+  font-size: 14px;
+  color: #333;
+  flex: 1;
+}
+.schedule-icon {
+  margin-right: 10px;
+  font-size: 12px;
+}
+.time-info {
+  font-size: 12px;
+  color: #888;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* 4.3 提交处理样式 */
+.schedule-name {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  margin-left: 0;
+}
+.empty-state {
+  text-align: center;
+  padding: 20px 0;
+  color: #888;
+  font-size: 14px;
+}
+
+/* 鼓励文字样式 */
+.encouragement-section {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #4a90e2;
+}
+
+.encouragement-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.encouragement-icon {
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.encouragement-content {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 日期选择器弹窗样式 */
+.date-picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.date-picker-content {
+  position: relative;
+  width: 85%;
+  max-width: 320px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.preview-section {
+  padding: 20px 16px;
+  background: linear-gradient(135deg, #4a90e2, #6ab7ff);
+  text-align: center;
+}
+.preview-date {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.picker-section {
+  padding: 20px 16px;
+}
+.picker-container {
+  height: 200rpx;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  overflow: hidden;
+}
+.date-picker-view {
+  height: 100%;
+}
+.picker-column {
+  height: 100%;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+  font-size: 16px;
+  color: #333;
+}
+.action-section {
+  padding: 0 16px 20px;
+}
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+.cancel-btn, .confirm-btn {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+  border: 1px solid #e0e0e0;
+}
+.cancel-btn:active {
+  background-color: #e0e0e0;
+}
+.confirm-btn {
+  background-color: #4a90e2;
+  color: white;
+  border: 1px solid #4a90e2;
+}
+.confirm-btn:active {
+  background-color: #3a7bc8;
+}
+
+/* 通用样式 */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f6f4f0;
+  transition: all 0.2s ease;
+}
+.icon-btn:active {
+  transform: scale(0.95);
+  background-color: #e0e0e0;
+}
