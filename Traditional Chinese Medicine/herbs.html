@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./images/yy.ico">
+    <link rel="stylesheet" href="./css/herbs.css">
+
+    <title>中医养生馆 - 中药材</title>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.querySelector('.search-box input');
+        const herbCards = document.querySelectorAll('.herb-card');
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            herbCards.forEach(card => {
+                const herbName = card.querySelector('h3').textContent.toLowerCase();
+                const herbDesc = card.querySelector('p').textContent.toLowerCase();
+                
+                if (herbName.includes(searchTerm) || herbDesc.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 为过滤器添加点击效果
+        const filterItems = document.querySelectorAll('.filter-item');
+        filterItems.forEach(item => {
+            item.addEventListener('click', function() {
+                alert('已选择过滤条件：' + this.textContent);
+                // 这里可以进一步实现具体的过滤逻辑
+            });
+        });
+    });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">国医堂</div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="theory.html">中医理论</a>
+                <a href="practice.html">中医实践</a>
+                <a href="herbs.html">中药材</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="搜索...">
+                <button>搜索</button>
+            </div>
+            <div id="date-time">2023年9月19日星期二 10:46:45</div>
+            <script src="./js/time.js"></script>
+        </div>
+    </header>
+
+    <div class="banner">
+        <img src="./images/herbs-banner.jpg" alt="中药材">
+    </div>
+
+    <main class="main-content">
+        <div class="left-column">
+            <section class="section">
+                <h2 class="section-title">常用中药材</h2>
+                <div class="herb-card">
+                    <img src="./images/ginseng.jpg" alt="人参">
+                    <div class="herb-info">
+                        <h3><a href="./over.html">人参</a></h3>
+                        <p>人参对中枢神经系统有双向调节、促智、镇痛、解热、抗惊和肌力减弱等功效与作用。对心血管系统有强心、抗缺血、扩张血管、降压等作用；对血液系统有保护和刺激造血功能，并抗凝血和抗血栓；对内分泌系统有促皮质激素样、促性激素样作用。提高机体免疫功能，强心、抗休克，保护和刺激骨髓的造血功能，增加肾上腺皮质激素分泌，调整血糖水平，显著抑制胆固醇的吸收，抗肿瘤，延缓衰老，加强机体的适应性，其提取物能明显促进大鼠器官核酸和蛋白质的合成。</p>
+                        <div class="herb-properties">
+                            <span class="property-tag">性质：微温</span>
+                            <span class="property-tag">归经：脾、肺、心、肾</span>
+                            <span class="property-tag">功效：补气</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <img src="./images/lingzhi.jpg" alt="灵芝">
+                    <div class="herb-info">
+                        <h3><a href="./over.html">灵芝</a></h3>
+                        <p>改善心血管功能，表现为强心，降压的作用；具有明显的抗血小板凝聚及抗血栓作用；对呼吸系统，具有祛痰止咳平喘的作用；影响机体代谢和内分泌功能，还有保肝作用；具有抗氧化、延缓衰老的作用，具有明显的抗炎、抗肿瘤作用，对放射损伤有一定防护效应，具免疫加强等作用；对神经系统有镇静作用；还能提高代谢，增强免疫功能；对肺炎球菌、甲型链球菌、白色葡萄球菌及流感杆菌有抑制作用。</p>
+                        <div class="herb-properties">
+                            <span class="property-tag">性质：平</span>
+                            <span class="property-tag">归经：心、肝、肺</span>
+                            <span class="property-tag">功效：补气养心</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">药材功效分类</h2>
+                <div class="vertical-layout">
+                    <div class="herb-card">
+                        <img src="./images/herb1.jpg" alt="清热类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">清热类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清虚热</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清热解毒</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清热泻火</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清热凉血</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清热燥湿</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb2.jpg" alt="止血类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">止血类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">收敛止血</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">凉血止血</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">化瘀止血</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">温经止血</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb3.jpg" alt="解表类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">解表类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">辛温解表</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">辛凉解表</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb4.jpg" alt="祛风湿类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">祛风湿类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">祛风湿散寒</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">祛风湿清热</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">祛风湿强筋骨</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb5.jpg" alt="泻下类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">泻下类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">攻下</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">润下</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">峻下逐水</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb6.jpg" alt="利水渗湿类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">利水渗湿类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">利水消肿</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">活血调经</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">活血疗伤</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">破血消癥</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb7.jpg" alt="活血化瘀类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">活血化瘀类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">活血止痛</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">润下</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">峻下逐水</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">破血消癥</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb8.jpg" alt="补虚类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">补虚类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">补气</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">补阳</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">补血</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">补阴</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb9.jpg" alt="收涩类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">收涩类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">固表止汗</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">敛肺涩肠</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">固精缩尿止带</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb10.jpg" alt="安神类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">安神类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">重镇安神</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">养心安神</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb11.jpg" alt="平肝息风类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">平肝息风类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">平抑肝阳</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">息风止痉</a>
+                        </div>
+                    </div>
+                    <div class="herb-card">
+                        <img src="./images/herb12.jpg" alt="化痰止咳平喘类">
+                        <div class="herb-info">
+                            <h3><a href="./over.html">化痰止咳平喘类药材</a></h3>
+                            <a href="https://www.zysj.com.cn/" target="_blank">温化寒痰</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">清化热痰</a><br>
+                            <a href="https://www.zysj.com.cn/" target="_blank">止咳平喘</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="right-column">
+            <section class="section herb-search">
+                <h2 class="section-title">药材检索</h2>
+                <div class="search-filters">
+                    <div class="filter-item"><a href="./over.html">按自然属性分类</a></div>
+                    <div class="sub-text">植物药：<br>来源于植物的根、茎、叶、花、果实、种子等部位，是中药中数量最多的一类。</div>
+                    <div class="sub-text">矿物药：<br>来源于动物的全体或部分器官，如甲壳、骨骼、脏器等。</div>
+                    <div class="sub-text">矿物药：<br>来源于矿物和矿石，包括金属、非金属、矿石、化石等。</div>
+                    <div class="sub-text">菌藻类：<br>来源于真菌和藻类的药材。</div>
+                    <div class="sub-text">树脂类：<br>来源于植物的树脂或胶状物质。</div>
+                    <div class="sub-text">其他类：<br>包括一些不易归入上述类别的药材，如加工品、副产品等。</div>
+                    <div class="filter-item"><a href="./over.html">按临床应用分类</a></div>
+                    <div class="sub-text">儿科用药：<br>主要用于治疗儿童常见病证，如感冒、咳嗽、消化不良等。</div>
+                    <div class="sub-text">眼科用药：<br>用于治疗眼部疾病，如结膜炎、干眼症、视力模糊等。</div>
+                    <div class="sub-text">耳病用药：<br>用于治疗耳部疾病，如耳鸣、耳聋、中耳炎等。</div>
+                    <div class="sub-text">鼻病用药：<br>用于治疗鼻部疾病，如鼻炎、鼻窦炎、鼻出血等。</div>
+                    <div class="sub-text">咽喉病用药：<br>用于治疗咽喉疾病，如咽炎、扁桃体炎、声音嘶哑等。</div>
+                    <div class="sub-text">口腔用药：<br>用于治疗口腔疾病，如口腔溃疡、牙龈炎、口臭等。</div>
+                    <div class="sub-text">骨伤用药：<br>用于治疗骨折、骨关节炎、肌肉疼痛等骨伤科疾病。</div>
+                    <div class="sub-text">皮科用药：<br>用于治疗皮肤病，如湿疹、皮炎、痤疮等。</div>
+                    <div class="sub-text">内科用药：<br>用于治疗内科各类疾病，如感冒、高血压、糖尿病等。</div>
+                    <div class="sub-text">外科用药：<br>用于治疗外伤、疖肿、烧伤等外科疾病。</div>
+                    <div class="sub-text">妇科用药：<br>用于治疗妇科疾病，如月经不调、痛经、更年期综合症等。</div>
+                    <div class="filter-item"><a href="./over.html">按中药采集季节分类</a></div>
+                    <div class="sub-text">春季：<br>如甘草、丹参等，春季发芽前采收，此时有效成分含量最高，营养物质丰富。</div>
+                    <div class="sub-text">夏季：<br>如桑螵蛸、斑蝥等，根据其生长和活动季节捕捉。</div>
+                    <div class="sub-text">秋季：<br>如金银花、款冬花等，一般在花开放时采收，分次采摘，以晴天、清晨为好。</div>
+                    <div class="sub-text">冬季：<br>如大黄、何首乌等，冬季植物地上部分枯萎后采收，此时药材质量较好。</div>
+                    <div class="sub-text">全年：<br>如石膏、磁石等，成分较为稳定，全年随时可采收。</div>
+                    <div class="filter-item"><a href="./over.html">按加工方法分类</a></div>
+                    <div class="sub-text">生用药材：<br>指直接采集后经过简单处理，如清洗、切片、晒干等，即可用于临床的药材。</div>
+                    <div class="sub-text">炒制药材：<br>将药材经过炒制，可以增强或改变其药效。</div>
+                    <div class="sub-text">炙制药材：<br>将药材与特定的辅料（如黄酒、醋、姜汁等）共炒，以改变其药效。</div>
+                    <div class="sub-text">蒸制药材：<br>通过蒸制可以减轻药材的毒性或增强其补益作用。</div>
+                    <div class="sub-text">煮制药材：<br>将药材用水或其他液体煮制，以提取有效成分或改变药效。</div>
+                    <div class="sub-text">炖制药材：<br>将药材与其他药材或食材一同炖煮，以发挥其补益或治疗作用。</div>
+                    <div class="sub-text">发酵药材：<br>通过微生物发酵过程，改变药材的性质和药效。</div>
+                    <div class="sub-text">干燥药材：<br>将新鲜药材经过晾晒、烘干等方法去除水分，以便保存和使用。</div>
+                    <div class="sub-text">其他加工方法：<br>还包括如研粉、制丸、熬膏等多种加工方法，以适应不同的临床需求和服用方式。</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">热门药材</h2>
+                <div class="vertical-layout">
+                    <div class="herb-category">
+                        <h3><a href="./over.html">人参类</a></h3>
+                        <p>补气养血的代表药材</p>
+                    </div>
+                    <div class="herb-category">
+                        <h3><a href="./over.html">当归类</a></h3>
+                        <p>补血活血的常用药材</p>
+                    </div>
+                    <div class="herb-category">
+                        <h3><a href="./over.html">金银花类</a></h3>
+                        <p>清热解毒的良药</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="back-to-top">↑</div>
+    <script src="./js/backtotop.js"></script>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>电话：123-456-7890</p>
+                <p>邮箱：info@guoyitang.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>营业时间</h3>
+                <p>周一至周五：9:00-18:00</p>
+                <p>周六周日：10:00-16:00</p>
+            </div>
+            <div class="footer-section">
+                <h3>地址</h3>
+                <p>北京市朝阳区xxx街xxx号</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

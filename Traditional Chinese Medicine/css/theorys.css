@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background-color: #f5f5f5;
+}
+.header {
+    background-color: #8B4513;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+.nav-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    color: #FFD700;
+    font-size: 24px;
+    font-weight: bold;
+}
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+.nav-links a {
+    color: #FFD700;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: #FFA500;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+}
+.search-box input {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    width: 200px;
+}
+.search-box button {
+    padding: 8px 15px;
+    background-color: #FFD700;
+    border: none;
+    border-radius: 4px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.banner {
+    margin-top: 80px;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+.banner img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+/*main-content*/
+.main-content {
+    width: 1200px;
+    margin: 30px auto;
+    display: flex;
+    gap: 30px;
+}
+.section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /*阴影*/
+    transition: transform 0.3s ease;
+}
+.section:hover {
+    transform: translateY(-5px);    /*鼠标悬停在部分上时，通过向上平移*/
+}
+.section-title {
+    color: #8B4513;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 10px;
+}
+
+/*括号*/
+.theory-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #8B4513; /*左侧边框*/
+}
+.theory-card h3 {
+    color: #8B4513;
+    margin-bottom: 15px;    /*标题的底部添加的外边距*/
+}
+.theory-card p {
+    line-height: 1.8;   /*行高*/
+    color: #333;
+    text-indent: 2em;
+}
+
+/*left-column*/
+.left-column {
+    flex: 2;
+}
+/*timeline*/
+.timeline {
+    position: relative; /*相对定位*/
+    padding: 20px 0;
+}
+.timeline::before {     /*创建一个视觉元素,,时间线的竖线*/
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #FFD700;
+}
+.timeline-item {
+    margin: 30px 0;
+    position: relative;
+    width: 45%;     /*时间线项的宽度*/
+}
+.timeline-item:nth-child(odd) { /*奇数项左侧外边距为自动,在水平方向上向右对齐*/
+    margin-left: auto;
+}
+.timeline-content {
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /*阴影效果*/
+}
+/*quote-box*/
+.quote-box {
+    background: #f8f4e6;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    position: relative;
+}
+.quote-box::before {    /*伪元素的内容为一个双引号符号*/
+    content: '"';
+    font-size: 60px;
+    color: #8B4513;
+    position: absolute;
+    top: -10px;  /*引号符号稍微超出引用框的上边缘*/
+    left: 10px;
+    opacity: 0.2;   /*透明度*/
+}
+
+/*right-column*/
+.right-column {
+    flex: 1;
+}
+/*theory-list*/
+.theory-list {
+    list-style: none;   /*移除列表项的默认样式*/
+}
+.theory-list li {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #fff8dc;
+    border-radius: 8px;
+    position: relative;
+}
+.theory-list li::before {
+    content: '●';   /*伪元素的内容为一个实心圆点符号*/
+    color: #8B4513;
+    position: absolute; /*绝对定位*/
+    left: -10px;
+}
+
+/* back-to-top */
+.back-to-top {
+    position: fixed;    /*按钮设置为固定定位*/
+    bottom: 20px;   /*按钮距离浏览器窗口底部的距离*/
+    right: 20px;    /*按钮距离浏览器窗口右侧的距离*/
+    background-color: #8B4513;
+    color: #FFD700;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;     /*添加圆形边框*/
+    display: none;      /*默认情况下将按钮设置为不显示*/
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;    /*鼠标悬停在按钮上时，光标会变成手指指针的形状*/
+    transition: all 0.3s ease;
+    z-index: 1000;      /*设置按钮的层叠顺序，保证在顶部*/
+}
+.back-to-top:hover {
+    background-color: #654321;      /*鼠标悬停在按钮上时按钮的背景颜色变为深棕色*/
+}
+
+/*footer*/
+.footer {
+    background-color: #8B4513;
+    color: #FFD700;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+.footer-content {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+.footer-section {
+    flex: 1;
+    padding: 0 20px;
+}
+.footer-section h3 {
+    margin-bottom: 15px;
+}
+.footer-section p {
+    line-height: 1.6;
+}
+
